@@ -1,0 +1,24 @@
+# Deep Learning
+torch>=2.2,<3.0
+
+# Hugging Face
+transformers>=4.46,<5.0
+datasets>=3.1,<5.0
+accelerate>=1.0,<2.0
+evaluate>=0.4,<1.0
+huggingface-hub>=0.26
+
+# Machine Learning
+scikit-learn>=1.5,<2.0
+numpy>=1.26,<3.0
+scipy>=1.13
+pandas>=2.0,<4.0
+joblib>=1.4
+
+# Utilities
+tqdm>=4.66
+pyarrow>=17.0
+safetensors>=0.4
+
+# Testing
+pytest>=8.0
