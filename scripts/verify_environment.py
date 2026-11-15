@@ -1,7 +1,6 @@
 import sys
 import platform
 
-
 import torch
 import transformers
 import datasets
@@ -18,12 +17,12 @@ print(f"\nPython: {sys.version}")
 print(f"Platform: {platform.platform()}")
 
 print("\nLibrary versions:")
-print(f"PyTorch: {torch.version}")
-print(f"Transformers: {transformers.version}")
-print(f"Datasets: {datasets.version}")
-print(f"Scikit-learn: {sklearn.version}")
-print(f"Pandas: {pandas.version}")
-print(f"NumPy: {numpy.version}")
+print(f"PyTorch: {torch.__version__}")
+print(f"Transformers: {transformers.__version__}")
+print(f"Datasets: {datasets.__version__}")
+print(f"Scikit-learn: {sklearn.__version__}")
+print(f"Pandas: {pandas.__version__}")
+print(f"NumPy: {numpy.__version__}")
 
 print("\nCompute configuration:")
 print(f"CUDA available: {torch.cuda.is_available()}")
@@ -32,8 +31,8 @@ if torch.cuda.is_available():
     print(f"CUDA version: {torch.version.cuda}")
     print(f"GPU: {torch.cuda.get_device_name(0)}")
     print(
-    f"GPU memory: "
-    f"{torch.cuda.get_device_properties(0).total_memory / 1024**3:.2f} GB"
+        f"GPU memory: "
+        f"{torch.cuda.get_device_properties(0).total_memory / 1024**3:.2f} GB"
     )
     device = torch.device("cuda")
 else:
