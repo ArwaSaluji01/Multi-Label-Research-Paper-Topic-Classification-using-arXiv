@@ -130,16 +130,16 @@ def split_dataset(df, label_matrix, train_size, validation_size,
     second_split = MultilabelStratifiedShuffleSplit(
         n_splits=1,
         test_size=relative_test_size,
-        random_state=random_state,
+        random_state=random_state + 1,
     )
 
-    validation_relative_idx, test_relative_idx = next(
+    relative_validation_idx, relative_test_idx = next(
         second_split.split(remaining_idx, remaining_labels)
     )
 
-    validation_idx, test_idx = next(
-        second_split.split(remaining_idx, remaining_labels)
-    )
+    # Map subset-relative indices back to original dataframe indices.
+    validation_idx = remaining_idx[relative_validation_idx]
+    test_idx = remaining_idx[relative_test_idx]
 
     return (
         df.iloc[train_idx].copy(),
