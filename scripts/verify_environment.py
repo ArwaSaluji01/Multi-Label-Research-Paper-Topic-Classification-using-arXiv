@@ -1,5 +1,6 @@
 import sys
 import platform
+import importlib.metadata
 
 import torch
 import transformers
@@ -8,47 +9,74 @@ import sklearn
 import pandas
 import numpy
 
-print("=" * 60)
-print("ARXIV MULTI-LABEL CLASSIFICATION")
-print("ENVIRONMENT VERIFICATION")
-print("=" * 60)
 
-print(f"\nPython: {sys.version}")
-print(f"Platform: {platform.platform()}")
+def main():
+    print("=" * 65)
+    print("ARXIV MULTI-LABEL CLASSIFICATION")
+    print("ENVIRONMENT VERIFICATION")
+    print("=" * 65)
 
-print("\nLibrary versions:")
-print(f"PyTorch: {torch.__version__}")
-print(f"Transformers: {transformers.__version__}")
-print(f"Datasets: {datasets.__version__}")
-print(f"Scikit-learn: {sklearn.__version__}")
-print(f"Pandas: {pandas.__version__}")
-print(f"NumPy: {numpy.__version__}")
+    print(f"\nPython: {sys.version.split()[0]}")
+    print(f"Platform: {platform.platform()}")
 
-print("\nCompute configuration:")
-print(f"CUDA available: {torch.cuda.is_available()}")
+    print("\nLibrary versions:")
 
-if torch.cuda.is_available():
-    print(f"CUDA version: {torch.version.cuda}")
-    print(f"GPU: {torch.cuda.get_device_name(0)}")
-    print(
-        f"GPU memory: "
-        f"{torch.cuda.get_device_properties(0).total_memory / 1024**3:.2f} GB"
-    )
-    device = torch.device("cuda")
-else:
-    print("Using CPU")
-    device = torch.device("cpu")
+    libraries = {
+        "PyTorch": torch.__version__,
+        "Transformers": transformers.__version__,
+        "Datasets": datasets.__version__,
+        "Scikit-learn": sklearn.__version__,
+        "Pandas": pandas.__version__,
+        "NumPy": numpy.__version__,
+    }
 
-print(f"Selected device: {device}")
+    for name, version in libraries.items():
+        print(f"{name}: {version}")
 
-print("\nPyTorch tensor test:")
+    print("\nCompute configuration:")
 
-x = torch.randn(3, 3, device=device)
-y = torch.matmul(x, x.T)
+    cuda_available = torch.cuda.is_available()
+    print(f"CUDA available: {cuda_available}")
 
-print(y)
-print("\nTensor computation successful.")
+    if cuda_available:
+        print(f"CUDA version: {torch.version.cuda}")
+        print(f"GPU: {torch.cuda.get_device_name(0)}")
 
-print("\n" + "=" * 60)
-print("ENVIRONMENT VERIFICATION PASSED")
-print("=" * 60)
+        memory = (
+            torch.cuda.get_device_properties(0).total_memory
+            / 1024**3
+        )
+
+        print(f"GPU memory: {memory:.2f} GB")
+        device = torch.device("cuda")
+    else:
+        print("GPU unavailable. Using CPU.")
+        device = torch.device("cpu")
+
+    print(f"Selected device: {device}")
+
+    print("\nTensor computation test:")
+
+    x = torch.randn(3, 3, device=device)
+    y = torch.matmul(x, x.T)
+
+    assert y.shape == (3, 3)
+
+    print("Tensor computation successful.")
+
+    print("\nPackage installation test:")
+
+    try:
+        import yaml
+        print(f"PyYAML: {yaml.__version__}")
+    except ImportError:
+        print("PyYAML is missing.")
+        raise
+
+    print("\n" + "=" * 65)
+    print("ENVIRONMENT VERIFICATION PASSED")
+    print("=" * 65)
+
+
+if __name__ == "__main__":
+    main()

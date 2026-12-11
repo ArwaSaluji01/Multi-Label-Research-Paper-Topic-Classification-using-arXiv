@@ -1,32 +1,32 @@
-# Virtual environment
+# Virtual environments
 .venv/
 venv/
 env/
 
 # Python
-pycache/
+__pycache__/
 *.py[cod]
 *.egg-info/
 .pytest_cache/
+build/
+dist/
 
 # Jupyter
 .ipynb_checkpoints/
 
-# Dataset files
+# Raw and processed datasets
 data/raw/*
 data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
 
 # Model checkpoints
-models/baseline/*
-models/transformer/*
+models/*
+!models/.gitkeep
 
 # Generated outputs
-outputs/metrics/*
-outputs/predictions/*
-outputs/plots/*
-
-# Keep directory structure
-!.gitkeep
+outputs/*
+!outputs/.gitkeep
 
 # Hugging Face cache
 .cache/
@@ -35,9 +35,11 @@ huggingface/
 
 # Environment variables
 .env
+.env.*
 
-# VS Code
+# IDE
 .vscode/
+.idea/
 
 # OS
 .DS_Store

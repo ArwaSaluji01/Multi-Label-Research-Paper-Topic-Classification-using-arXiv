@@ -1,0 +1,46 @@
+project:
+  name: "arxiv-multilabel-classifier"
+  random_seed: 42
+
+data:
+  raw_dir: "data/raw"
+  processed_dir: "data/processed"
+  metadata_file: "metadata.csv"
+  text_columns:
+    - title
+    - abstract
+
+  max_samples: 20000
+
+  splits:
+    train: 0.80
+    validation: 0.10
+    test: 0.10
+
+labels:
+  min_frequency: 50
+  max_labels: 30
+
+preprocessing:
+  lowercase: true
+  remove_duplicates: true
+  remove_empty_abstracts: true
+
+training:
+  batch_size: 8
+  epochs: 2
+  max_length: 256
+  learning_rate: 0.00002
+  weight_decay: 0.01
+
+compute:
+  device: "auto"
+  num_workers: 0
+  mixed_precision: true
+
+paths:
+  models: "models"
+  outputs: "outputs"
+  metrics: "outputs/metrics"
+  predictions: "outputs/predictions"
+  plots: "outputs/plots"
