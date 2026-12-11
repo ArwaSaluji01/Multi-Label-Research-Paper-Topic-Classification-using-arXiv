@@ -53,3 +53,22 @@ preprocessing:
     - cs.DS
     - cs.SE
     - cs.DB
+
+transformer:
+  model_name: nreimers/MiniLM-L6-H384-uncased
+
+  max_length: 192
+  batch_size: 4
+  gradient_accumulation_steps: 4
+  epochs: 2
+
+  learning_rate: 0.00002
+  weight_decay: 0.01
+  dropout: 0.2
+  max_gradient_norm: 1.0
+
+  max_train_samples_cpu: 3000
+  random_state: 42
+
+  decision_threshold: 0.5
+  early_stopping_patience: 2
