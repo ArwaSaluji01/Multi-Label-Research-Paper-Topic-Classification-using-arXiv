@@ -1,46 +1,55 @@
-project:
-  name: "arxiv-multilabel-classifier"
-  random_seed: 42
-
 data:
+  source: "official_arxiv_api"
   raw_dir: "data/raw"
   processed_dir: "data/processed"
-  metadata_file: "metadata.csv"
+  metadata_file: "arxiv_metadata.csv"
+
+  max_samples: 20000
+  page_size: 500
+  request_delay_seconds: 3
+  timeout_seconds: 60
+  earliest_date: "2007-01-01"
+
+  categories:
+    - cs.AI
+    - cs.CL
+    - cs.CV
+    - cs.LG
+    - cs.IR
+    - cs.NE
+    - cs.RO
+    - cs.DS
+    - cs.SE
+    - cs.DB
+
   text_columns:
     - title
     - abstract
-
-  max_samples: 20000
 
   splits:
     train: 0.80
     validation: 0.10
     test: 0.10
 
-labels:
-  min_frequency: 50
-  max_labels: 30
-
 preprocessing:
-  lowercase: true
-  remove_duplicates: true
-  remove_empty_abstracts: true
+  min_label_frequency: 50
+  train_size: 0.80
+  validation_size: 0.10
+  test_size: 0.10
+  random_state: 42
 
-training:
-  batch_size: 8
-  epochs: 2
-  max_length: 256
-  learning_rate: 0.00002
-  weight_decay: 0.01
+  text:
+    title_weight: 2
+    abstract_weight: 1
 
-compute:
-  device: "auto"
-  num_workers: 0
-  mixed_precision: true
-
-paths:
-  models: "models"
-  outputs: "outputs"
-  metrics: "outputs/metrics"
-  predictions: "outputs/predictions"
-  plots: "outputs/plots"
+  selected_categories:
+    - cs.AI
+    - cs.CL
+    - cs.CV
+    - cs.LG
+    - cs.IR
+    - cs.NE
+    - cs.RO
+    - cs.DS
+    - cs.SE
+    - cs.DB
