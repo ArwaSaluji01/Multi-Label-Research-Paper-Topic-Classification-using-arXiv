@@ -215,7 +215,9 @@ arxiv-multilabel-classification/
 ├── tests/
 ├── docs/
 │   └── assets/
-├── config/
+|        └── category_distribution.png
+|        └── label_distribution.png
+|        └── label_cardinality.png
 ├── requirements.txt
 └── README.md
 ```
