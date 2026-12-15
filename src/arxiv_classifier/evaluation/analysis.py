@@ -88,7 +88,20 @@ def optimize_thresholds(
 
 
 def predictions_from_thresholds(probabilities, thresholds):
-    thresholds = np.asarray(thresholds)
+    """Convert probabilities into binary predictions using label thresholds."""
+    probabilities = np.asarray(probabilities, dtype=np.float32)
+    thresholds = np.asarray(thresholds, dtype=np.float32)
+
+    if probabilities.ndim != 2:
+        raise ValueError("Probabilities must be a 2D array.")
+
+    if thresholds.ndim == 0:
+        pass
+    elif thresholds.ndim != 1 or thresholds.shape[0] != probabilities.shape[1]:
+        raise ValueError(
+            "Threshold count must match the number of labels."
+        )
+
     return (probabilities >= thresholds).astype(np.int8)
 
 
