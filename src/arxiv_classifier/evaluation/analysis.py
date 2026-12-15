@@ -296,19 +296,25 @@ def evaluate_one_model(
     metrics_dir.mkdir(parents=True, exist_ok=True)
     predictions_dir.mkdir(parents=True, exist_ok=True)
 
+        
+    threshold_artifact = {
+        **optimized,
+        "per_label_thresholds": {
+            label: float(threshold)
+            for label, threshold in zip(
+                labels,
+                optimized["per_label_thresholds"],
+            )
+        },
+        "labels": labels,
+    }
+
     with open(
         metrics_dir / f"{name}_optimized_thresholds.json",
         "w",
         encoding="utf-8",
     ) as f:
-        json.dump(
-            {
-                **optimized,
-                "labels": labels,
-            },
-            f,
-            indent=4,
-        )
+        json.dump(threshold_artifact, f, indent=4)
 
     with open(
         metrics_dir / f"{name}_optimized_validation_metrics.json",
