@@ -30,6 +30,10 @@ The models are evaluated on a held-out test set using micro-F1, macro-F1, weight
 - False-positive and false-negative analysis.
 - Reusable prediction and inference pipeline.
 - Unit tests for data processing, models, evaluation, and inference.
+- Publication-ready model comparison and exploratory visualizations.
+- Per-label precision-recall and error analysis.
+- Label co-occurrence analysis using Jaccard similarity.
+- Validation-based decision threshold visualization.
 
 ## Dataset
 
@@ -71,21 +75,61 @@ The processed dataset contains **16,757 papers** across 10 selected computer sci
 
 The dataset is split using iterative multi-label stratification to better preserve label distributions across the three subsets.
 
-### Exploratory data analysis
+### Visualizations
 
-The preprocessing pipeline generates the following visualizations:
+The project includes visual analyses of dataset composition,
+multi-label relationships, model performance, and classification errors.
 
-**Top arXiv categories**
+All visualizations are generated using the project's evaluation
+artifacts and processed datasets.
 
-![Category distribution](docs/assets/category_distribution.png)
+#### 1. Overall model performance
 
-**Selected label distribution**
+Comparison of TF-IDF + Logistic Regression and MiniLM across
+precision, recall, micro-F1, macro-F1, and weighted-F1.
 
-![Selected label distribution](docs/assets/label_distribution.png)
+![Model Performance Comparison](docs/assets/model_performance_comparison.png)
 
-**Number of labels per paper**
+#### 2. Per-label performance
 
-![Label cardinality](docs/assets/label_cardinality.png)
+Comparison of F1 scores across the ten selected arXiv categories.
+
+![Per-label F1 Comparison](docs/assets/per_label_f1_comparison.png)
+
+#### 3. Precision-recall analysis
+
+Visualizes the precision-recall trade-off across individual
+research categories for both models.
+
+![Precision Recall Landscape](docs/assets/precision_recall_landscape.png)
+
+#### 4. Classification error analysis
+
+Compares false positives and false negatives across research
+categories to reveal differences in model prediction behavior.
+
+![Classification Error Analysis](docs/assets/classification_error_analysis.png)
+
+#### 5. Research category co-occurrence
+
+A Jaccard similarity heatmap showing relationships between
+research categories that frequently appear together in papers.
+
+![Label Co-occurrence Heatmap](docs/assets/label_cooccurrence_heatmap.png)
+
+#### 6. Label cardinality distribution
+
+Shows the number of selected research categories assigned
+to individual papers.
+
+![Label Cardinality](docs/assets/label_cardinality_distribution.png)
+
+#### 7. Optimized decision thresholds
+
+Compares validation-optimized decision thresholds across
+the selected categories for both models.
+
+![Optimized Thresholds](docs/assets/optimized_threshold_comparison.png)
 
 ## Methodology
 
@@ -197,7 +241,8 @@ arxiv-multilabel-classification/
 │   ├── prepare_data.py
 │   ├── train_baseline.py
 │   ├── train_transformer.py
-│   └── evaluate_models.py
+│   ├── evaluate_models.py
+│   └── generate_visualizations.py
 │
 ├── src/
 │   └── arxiv_classifier/
@@ -213,11 +258,17 @@ arxiv-multilabel-classification/
 │           └── transformer.py
 │
 ├── tests/
+│
 ├── docs/
 │   └── assets/
-|        └── category_distribution.png
-|        └── label_distribution.png
-|        └── label_cardinality.png
+│       ├── model_performance_comparison.png
+│       ├── per_label_f1_comparison.png
+│       ├── precision_recall_landscape.png
+│       ├── classification_error_analysis.png
+│       ├── label_cooccurrence_heatmap.png
+│       ├── label_cardinality_distribution.png
+│       └── optimized_threshold_comparison.png
+│
 ├── requirements.txt
 └── README.md
 ```
@@ -286,6 +337,12 @@ Run the test suite:
 
 ```bash
 python -m pytest tests/ -v
+```
+
+Generate visualizations:
+
+```bash
+python -m scripts.generate_visualizations
 ```
 
 **Note:** Trained models, raw data, processed datasets, and generated outputs are excluded from version control. Run the corresponding pipeline steps to regenerate them. The transformer training command above reproduces the resource-constrained experiment, not a full-data benchmark.
